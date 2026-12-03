@@ -10,7 +10,7 @@ help: ## Show this help menu
 install: ## Install production and dev dependencies
 	python -m pip install --upgrade pip
 	pip install ruff pytest
-	@if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+	@if [ -f backend/requirements.txt ]; then pip install -r backend/requirements.txt; fi
 
 lint: ## Run Ruff linter checks
 	ruff check . --fix
