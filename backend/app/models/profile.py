@@ -10,9 +10,7 @@ class AboutTranslation(BaseModel):
     title: str = ""
     intro: list[str] = Field(default_factory=list)
     cv_title: str = ""
-    cv_intro: list[str] = Field(
-        default_factory=list
-    )  # 👈 Cambiado de str a list[str]
+    cv_intro: list[str] = Field(default_factory=list)  # 👈 Cambiado de str a list[str]
     cv_button: str = ""
 
 

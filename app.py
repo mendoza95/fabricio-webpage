@@ -1,5 +1,5 @@
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import certifi
 from bson.objectid import ObjectId
@@ -74,7 +74,7 @@ def create_app(test_config=None):
 
     @app.context_processor
     def inject_now():
-        return {"now": datetime.now(timezone.utc)}
+        return {"now": datetime.now(UTC)}
 
     @app.route("/")
     def default():

@@ -22,10 +22,12 @@ def format_doc(doc: dict | None) -> dict | None:
 
 
 @router.get("/pdf/{lang}")
-async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_database)):
+async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_database)):  # noqa: B008
     """Genera y devuelve el Currículum Vitae en formato PDF según el idioma ('es' o 'en')."""
     if lang not in ["en", "es"]:
-        raise HTTPException(status_code=404, detail="Idioma no soportado. Usa 'es' o 'en'.")
+        raise HTTPException(
+            status_code=404, detail="Idioma no soportado. Usa 'es' o 'en'."
+        )
 
     try:
         # 1. Consultar las colecciones de MongoDB (aplicando los ordenamientos definidos)
@@ -35,13 +37,21 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
         projects = [format_doc(p) for p in await db["projects"].find().to_list(100)]
         experience = [
             format_doc(e)
-            for e in await db["experience"].find().sort([("end_date", -1), ("start_date", 1)]).to_list(100)
+            for e in await db["experience"]
+            .find()
+            .sort([("end_date", -1), ("start_date", 1)])
+            .to_list(100)
         ]
         education = [
             format_doc(e)
-            for e in await db["education"].find().sort([("end_year", -1), ("start_year", 1)]).to_list(100)
+            for e in await db["education"]
+            .find()
+            .sort([("end_year", -1), ("start_year", 1)])
+            .to_list(100)
         ]
-        publications = [format_doc(p) for p in await db["publications"].find().to_list(100)]
+        publications = [
+            format_doc(p) for p in await db["publications"].find().to_list(100)
+        ]
 
         global_doc = await db["portfolio_global"].find_one()
         global_data = format_doc(global_doc) if global_doc else {}
@@ -53,7 +63,9 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
         for skill in raw_skills:
             if isinstance(skill, dict):
                 # Extrae el texto según el idioma, con fallback a 'en' o al primer valor disponible
-                formatted_skills.append(skill.get(lang) or skill.get("en") or next(iter(skill.values()), ""))
+                formatted_skills.append(
+                    skill.get(lang) or skill.get("en") or next(iter(skill.values()), "")
+                )
             elif isinstance(skill, str):
                 formatted_skills.append(skill)
 
@@ -66,15 +78,19 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
             "title": about_trans.get("cv_title") or about_trans.get("title", ""),
             "intro": about_trans.get("cv_intro") or about_trans.get("intro", []),
         }
-        languages = [{"name": lang_item["name"][lang], "level":lang_item["level"][lang]} 
-                     for lang_item in about.get("languages", [])]
+        languages = [
+            {"name": lang_item["name"][lang], "level": lang_item["level"][lang]}
+            for lang_item in about.get("languages", [])
+        ]
 
         formatted_projects = [
             {
                 "name": p.get("translations", {}).get(lang, {}).get("name", ""),
                 "technologies_cv": p.get("technologies", []),
                 "github_urls": p.get("github_urls", []),
-                "description_cv": p.get("translations", {}).get(lang, {}).get("description_cv", []),
+                "description_cv": p.get("translations", {})
+                .get(lang, {})
+                .get("description_cv", []),
             }
             for p in projects
         ]
@@ -85,8 +101,11 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
                 "company": e.get("translations", {}).get(lang, {}).get("company", ""),
                 "location": e.get("translations", {}).get(lang, {}).get("location", ""),
                 "start_date": e.get("start_date", ""),
-                "end_date": e.get("end_date", "") or ("Present" if lang == "en" else "Presente"),
-                "description_cv": e.get("translations", {}).get(lang, {}).get("description_cv", []),
+                "end_date": e.get("end_date", "")
+                or ("Present" if lang == "en" else "Presente"),
+                "description_cv": e.get("translations", {})
+                .get(lang, {})
+                .get("description_cv", []),
             }
             for e in experience
         ]
@@ -94,8 +113,12 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
         formatted_education = [
             {
                 "degree": ed.get("translations", {}).get(lang, {}).get("degree", ""),
-                "institution": ed.get("translations", {}).get(lang, {}).get("institution", ""),
-                "location": ed.get("translations", {}).get(lang, {}).get("location", ""),
+                "institution": ed.get("translations", {})
+                .get(lang, {})
+                .get("institution", ""),
+                "location": ed.get("translations", {})
+                .get(lang, {})
+                .get("location", ""),
                 "start_year": ed.get("start_year", ""),
                 "end_year": ed.get("end_year", ""),
             }
@@ -107,7 +130,9 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
                 "title": pub.get("translations", {}).get(lang, {}).get("title", ""),
                 "year": pub.get("year", ""),
                 "urls": pub.get("urls", []),
-                "journal_cv": pub.get("translations", {}).get(lang, {}).get("journal", ""),
+                "journal_cv": pub.get("translations", {})
+                .get(lang, {})
+                .get("journal", ""),
             }
             for pub in publications
         ]
@@ -137,5 +162,14 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
             },
         )
 
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Error al generar el PDF: {e!s}")
+    except (
+        KeyError,
+        TypeError,
+        AttributeError,
+        ValueError,
+        OSError,
+        RuntimeError,
+    ) as e:
+        raise HTTPException(
+            status_code=500, detail=f"Error al generar el PDF: {e!s}"
+        ) from e

@@ -33,16 +33,14 @@ async def get_profile():
 @router.put("", response_model=ProfileResponse)
 async def update_profile(
     profile_update: ProfileUpdate,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(get_current_user),  # noqa: B008
 ):
     """Actualiza la información de la colección about_me. Requiere autenticación."""
     db = get_database()
     about_collection = db["about_me"]
 
     update_data = {
-        k: v
-        for k, v in profile_update.model_dump().items()
-        if v is not None
+        k: v for k, v in profile_update.model_dump().items() if v is not None
     }
 
     if not update_data:

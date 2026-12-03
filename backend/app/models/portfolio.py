@@ -2,10 +2,12 @@ from pydantic import BaseModel, Field
 
 # --- ABOUT ME ---
 
+
 # 1. Objeto Bilingüe reutilizable para name, level, note y profile_image_alt
 class LocalizedString(BaseModel):
     en: str = ""
     es: str = ""
+
 
 # 2. Traducción principal de la sección About Me
 class AboutMeTranslation(BaseModel):
@@ -15,11 +17,13 @@ class AboutMeTranslation(BaseModel):
     cv_intro: list[str] = Field(default_factory=list)
     cv_button: str = ""
 
+
 # 3. Estructura de cada Idioma en la lista
 class LanguageItem(BaseModel):
     name: LocalizedString = Field(default_factory=LocalizedString)
     level: LocalizedString = Field(default_factory=LocalizedString)
     note: LocalizedString = Field(default_factory=LocalizedString)
+
 
 # 4. Modelo Base
 class AboutMeBase(BaseModel):
@@ -29,16 +33,19 @@ class AboutMeBase(BaseModel):
     languages: list[LanguageItem] = Field(default_factory=list)
     translations: dict[str, AboutMeTranslation] = Field(default_factory=dict)
 
+
 # 5. Modelo de Respuesta para FastAPI
 class AboutMeResponse(AboutMeBase):
     id: str | None = Field(default=None, alias="_id")
     user_id: str | None = Field(default=None, alias="user_id")
-    
+
+
 # --- PROYECTOS ---
 class ProjectTranslation(BaseModel):
     name: str = ""
     description: str = ""
     description_cv: list[str] = Field(default_factory=list)  # 👈 Cambiado a list[str]
+
 
 class ProjectBase(BaseModel):
     project_id: str | None = None
@@ -48,9 +55,11 @@ class ProjectBase(BaseModel):
     github_urls: list[str] = Field(default_factory=list)
     translations: dict[str, ProjectTranslation] = Field(default_factory=dict)
 
+
 class ProjectResponse(ProjectBase):
     id: str | None = Field(default=None, alias="_id")
     user_id: str | None = Field(default=None, alias="user_id")
+
 
 # --- EXPERIENCIA ---
 class ExperienceTranslation(BaseModel):
@@ -60,6 +69,7 @@ class ExperienceTranslation(BaseModel):
     description: list[str] = Field(default_factory=list)
     description_cv: list[str] = Field(default_factory=list)  # 👈 Cambiado a list[str]
 
+
 class ExperienceBase(BaseModel):
     experience_id: str | None = None
     company_logo: str = ""
@@ -68,9 +78,11 @@ class ExperienceBase(BaseModel):
     end_date: str = ""
     translations: dict[str, ExperienceTranslation] = Field(default_factory=dict)
 
+
 class ExperienceResponse(ExperienceBase):
     id: str | None = Field(default=None, alias="_id")
     user_id: str | None = Field(default=None, alias="user_id")
+
 
 # --- EDUCACIÓN ---
 class EducationTranslation(BaseModel):
@@ -78,25 +90,29 @@ class EducationTranslation(BaseModel):
     institution: str = ""
     location: str = ""
     description: str = ""
-    description_cv: list[str] = Field(default_factory=list) 
+    description_cv: list[str] = Field(default_factory=list)
+
 
 class EducationBase(BaseModel):
     education_id: str | None = None
     institution_logo: str = ""
     institution_url: str = ""
     start_year: int | str = ""  # 👈 Acepta int o str
-    end_year: int | str = ""    # 👈 Acepta int o str
+    end_year: int | str = ""  # 👈 Acepta int o str
     translations: dict[str, EducationTranslation] = Field(default_factory=dict)
+
 
 class EducationResponse(EducationBase):
     id: str | None = Field(default=None, alias="_id")
     user_id: str | None = Field(default=None, alias="user_id")
+
 
 # --- PUBLICACIONES ---
 class PublicationTranslation(BaseModel):
     title: str = ""
     journal: str = ""
     journal_cv: str = ""
+
 
 class PublicationBase(BaseModel):
     publication_id: str | None = None
@@ -105,16 +121,19 @@ class PublicationBase(BaseModel):
     urls: list[str] = Field(default_factory=list)
     translations: dict[str, PublicationTranslation] = Field(default_factory=dict)
 
+
 class PublicationResponse(PublicationBase):
     id: str | None = Field(default=None, alias="_id")
     user_id: str | None = Field(default=None, alias="user_id")
-    
+
 
 # --- PORTAFOLIO GLOBAL (portfolio_global) ---
+
 
 class SkillItem(BaseModel):
     en: str = ""
     es: str = ""
+
 
 class SocialMediaItem(BaseModel):
     name: str = ""
@@ -122,17 +141,19 @@ class SocialMediaItem(BaseModel):
     username: str = ""
     icon_svg: str = ""
 
+
 class PortfolioGlobalBase(BaseModel):
     skills: list[SkillItem] = Field(default_factory=list)
     social_media: list[SocialMediaItem] = Field(default_factory=list)
 
+
 class PortfolioGlobalResponse(PortfolioGlobalBase):
     id: str | None = Field(default=None, alias="_id")
     user_id: str | None = Field(default=None, alias="user_id")
-    
 
 
 # --- TRADUCCIONES DE LA INTERFAZ (ui_translations) ---
+
 
 class UiTextDict(BaseModel):
     education_title: str = ""
@@ -159,6 +180,7 @@ class UiTextDict(BaseModel):
     profile_cv: str = ""
     contact_cv: str = ""
     skills_cv: str = ""
+
 
 class UiTranslationsResponse(BaseModel):
     id: str | None = None

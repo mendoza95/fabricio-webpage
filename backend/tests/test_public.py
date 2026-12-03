@@ -19,10 +19,11 @@ async def test_get_projects(client):
     response = await client.get("/api/v1/portfolio/projects")
     assert response.status_code == 200
 
-    data = response.json()[0] #retrieve the only project element
+    data = response.json()[0]  # retrieve the only project element
 
     assert "project_id" in data
     assert data["translations"]["en"]["name"] == "Personal Portfolio"
+
 
 @pytest.mark.asyncio
 async def test_get_experience(client):
@@ -30,10 +31,11 @@ async def test_get_experience(client):
     response = await client.get("/api/v1/portfolio/experience")
     assert response.status_code == 200
 
-    data = response.json()[0] #retrieve the only experience element
+    data = response.json()[0]  # retrieve the only experience element
 
     assert "experience_id" in data
     assert "role" in data["translations"]["en"]
+
 
 @pytest.mark.asyncio
 async def test_get_education(client):
@@ -41,10 +43,11 @@ async def test_get_education(client):
     response = await client.get("/api/v1/portfolio/education")
     assert response.status_code == 200
 
-    data = response.json()[0] #retrieve the only education element
+    data = response.json()[0]  # retrieve the only education element
 
     assert "education_id" in data
     assert "degree" in data["translations"]["en"]
+
 
 @pytest.mark.asyncio
 async def test_get_publications(client):
@@ -57,6 +60,7 @@ async def test_get_publications(client):
     assert "publication_id" in data
     assert "journal" in data["translations"]["en"]
 
+
 @pytest.mark.asyncio
 async def test_get_portfolio_global(client):
     """Endpoint de configuración global."""
@@ -65,6 +69,7 @@ async def test_get_portfolio_global(client):
     data = response.json()
     assert "skills" in data
     assert "social_media" in data
+
 
 @pytest.mark.asyncio
 async def test_get_ui_translations(client):

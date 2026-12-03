@@ -49,18 +49,14 @@ async def login(credentials: LoginRequest):
         success=True,
         message="Inicio de sesión exitoso.",
         token=TokenResponse(access_token=access_token),
-        user=UserResponse(
-            id=str(user_data["_id"]), username=user_data["username"]
-        ),
+        user=UserResponse(id=str(user_data["_id"]), username=user_data["username"]),
     )
 
 
 # 🔒 Ruta protegida: solo accesible con un token JWT válido
 @router.get("/me", response_model=UserResponse)
 async def get_authenticated_user(
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(get_current_user),  # noqa: B008
 ):
     """Devuelve la información del usuario actualmente autenticado."""
-    return UserResponse(
-        id=str(current_user["_id"]), username=current_user["username"]
-    )
+    return UserResponse(id=str(current_user["_id"]), username=current_user["username"])
