@@ -28,4 +28,5 @@ jobs:
       - name: Run Linting & Pytest via Makefile
         env:
           MONGO_URI: "mongodb://localhost:27017/test_db"
+          SECRET_KEY: "test-secret-key-for-ci"
         run: make check
