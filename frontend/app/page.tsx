@@ -230,11 +230,7 @@ export default function Home() {
               <div className="flex flex-col md:flex-row gap-8 items-center">
                 {aboutMe.profile_image && (
                   <img 
-                    src={
-                      aboutMe.profile_image.startsWith('http') 
-                        ? aboutMe.profile_image 
-                        : `${backendUrl}${aboutMe.profile_image.startsWith('/static/images/') ? '' : '/static/images/'}${aboutMe.profile_image}`
-                    }
+                    src="/images/profile.jpg"
                     alt={aboutMe.profile_image_alt?.[language] || "Profile"} 
                     className="w-60 h-130 md:w-60 md:h-130 rounded-2xl object-cover border-2 border-indigo-500/30 shadow-md"
                   />
@@ -286,10 +282,12 @@ export default function Home() {
                         <div className="w-20 h-12 shrink-0 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-800 bg-dark p-1 flex items-center justify-center">
                           <img 
                             src={
-                              exp.company_logo.startsWith('http') 
-                                ? exp.company_logo 
-                                : `${backendUrl}${exp.company_logo.startsWith('/static/images/') ? '' : '/static/images/'}${exp.company_logo}`
-                            } 
+                              !exp.company_logo
+                                ? ""
+                                : exp.company_logo.startsWith("http")
+                                  ? exp.company_logo
+                                  : `/images/${exp.company_logo.replace(/^\/?(static\/)?images\//, "")}`
+                            }
                             alt={trans?.company} 
                             className="w-full h-full object-contain" 
                           />

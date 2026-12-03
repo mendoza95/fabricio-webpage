@@ -90,7 +90,7 @@ async def mock_db():
                     "role": "",
                     "company": "",
                     "location": "",
-                    "description": [],
+                    "description": "",
                     "description_cv": [],
                 }
             },
@@ -256,7 +256,7 @@ def sample_experience_payload():
                 "role": "Algorithm Engineer",
                 "company": "Empresa X",
                 "location": "Glasgow",
-                "description": [],
+                "description": "",
                 "description_cv": [],
             }
         },
