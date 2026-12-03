@@ -22,7 +22,7 @@ export default function Home() {
 
   // URLs del entorno
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || '';
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api/v1';
+  const apiUrl = process.env.API_URL || 'http://localhost:8000/api/v1';
 
   // Estados para cada sección
   const [aboutMe, setAboutMe] = useState<AboutMeResponse | null>(null);
