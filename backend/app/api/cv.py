@@ -153,7 +153,7 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
             social_links=global_data.get("social_media", []),
             skills=formatted_skills,
             languages=languages,
-            contact_numbers=contact_numbers
+            contact_numbers=contact_numbers,
         )
 
         pdf_bytes = HTML(string=rendered_html).write_pdf()

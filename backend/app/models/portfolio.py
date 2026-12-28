@@ -132,6 +132,7 @@ class Contact(BaseModel):
     whatsapp: str = ""
     phone: str = ""
 
+
 class SkillItem(BaseModel):
     en: str = ""
     es: str = ""

@@ -139,10 +139,7 @@ async def mock_db():
                     "icon_svg": "<svg></svg>",
                 }
             ],
-            "contact":{
-                "whatsapp": " ",
-                "phone": " "
-            }
+            "contact": {"whatsapp": " ", "phone": " "},
         }
     )
 
@@ -243,10 +240,7 @@ def sample_portfolio_global_payload():
         "social_media": [
             {"username": "user@social.media", "icon_svg": "some_image.png"}
         ],
-        "contact": {
-            "whatsapp": "1234",
-            "phone": "5678"
-        }
+        "contact": {"whatsapp": "1234", "phone": "5678"},
     }
 
 
