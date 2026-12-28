@@ -128,7 +128,9 @@ class PublicationResponse(PublicationBase):
 
 
 # --- PORTAFOLIO GLOBAL (portfolio_global) ---
-
+class Contact(BaseModel):
+    whatsapp: str = ""
+    phone: str = ""
 
 class SkillItem(BaseModel):
     en: str = ""
@@ -145,6 +147,7 @@ class SocialMediaItem(BaseModel):
 class PortfolioGlobalBase(BaseModel):
     skills: list[SkillItem] = Field(default_factory=list)
     social_media: list[SocialMediaItem] = Field(default_factory=list)
+    contact: Contact = Field(default=None)
 
 
 class PortfolioGlobalResponse(PortfolioGlobalBase):

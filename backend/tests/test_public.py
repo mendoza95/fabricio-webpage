@@ -69,6 +69,10 @@ async def test_get_portfolio_global(client):
     data = response.json()
     assert "skills" in data
     assert "social_media" in data
+    assert "contact" in data
+    assert type(data["contact"]) == dict
+    assert "whatsapp" in data["contact"]
+    assert "phone" in data["contact"]
 
 
 @pytest.mark.asyncio

@@ -462,6 +462,10 @@ async def test_update_portfolio_global_success(client, auth_headers):
                 "icon_svg": "<svg></svg>",
             }
         ],
+        "contact":{
+            "whatsapp": "5678",
+            "phone": "1234"
+        }
     }
     response = await client.put(
         "/api/v1/portfolio/global", json=payload, headers=auth_headers

@@ -69,6 +69,9 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
             elif isinstance(skill, str):
                 formatted_skills.append(skill)
 
+        # PROCESAR LOS NUMEROS DE CONTACTO
+        contact_numbers = global_data.get("contact", {})
+
         ui_doc = await db["ui_translations"].find_one()
         ui_text = ui_doc.get(lang, {}) if ui_doc else {}
 
@@ -150,6 +153,7 @@ async def generate_cv_pdf(lang: str, db: AsyncIOMotorDatabase = Depends(get_data
             social_links=global_data.get("social_media", []),
             skills=formatted_skills,
             languages=languages,
+            contact_numbers=contact_numbers
         )
 
         pdf_bytes = HTML(string=rendered_html).write_pdf()

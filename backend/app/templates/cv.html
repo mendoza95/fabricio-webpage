@@ -102,9 +102,14 @@
         {% endfor %}
         {# Display other key links on the next line #}
         <div>
-            <a href="https://fabriciomg.pythonanywhere.com/{{ lang }}/">website: https://fabriciomg.pythonanywhere.com/{{ lang }}/</a>
+            <a href="https://fabriciomendoza.vercel.app">website: https://fabriciomendoza.vercel.app/</a>
             {% for link in social_links if link.name in ['LinkedIn', 'GitHub'] %}
                  | <a href="{{ link.url }}">{{ link.name.lower() }}: {{ link.username }}</a>
+            {% endfor %}
+            {% for contact_type, number in contact_numbers.items() %}
+                <a>
+                    | {{ contact_type }}: {{ number }}
+                </a>
             {% endfor %}
         </div>
     </div>
